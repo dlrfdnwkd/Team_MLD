@@ -459,7 +459,7 @@ int main(int argc, char **argv)
     argv[6] = "C:\\Users\\cps435\\Desktop\\Loo\\Team_MLD\\darknet\\build\\darknet\\x64\\data\\carnumber2\\numbertest.mp4";
     //argv[6] = "-c";
     //argv[7] = "0";
-    //argv[8] = "http://10.10.10.105:41976/videostream.cgi?user=admin&pwd=12345678";
+    //argv[8] = "http://10.10.10.105:41976/videostream.cgi?user=admin&pwd=PASSWORD";
     //argv[9] = "C:\\Users\\cps435\\Desktop\\Loo\\Team_MLD\\darknet\\build\\darknet\\x64\\data\\carnumber2\\numbertest.mp4";
     //argv[10] = "C:\\Users\\cps435\\Desktop\\test\\darknetTest\\build_win_debug\\Debug\\data\\carnumber2\\obj-new16.data";
     //argv[11] = "C:\\Users\\cps435\\Desktop\\test\\darknetTest\\build_win_debug\\Debug\\data\\carnumber2\\yolo-obj.cfg";
