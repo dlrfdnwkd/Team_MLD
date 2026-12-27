@@ -13,7 +13,7 @@ Compiling on Windows by using Cmake-GUI as on this IMAGE: Configure -> Optional 
 Compiling on Linux by using command make (or alternative way by using command: cmake . && make )
 
 How to compile on Windows (legacy way)
-1. If you have CUDA 10.0, cuDNN 7.4, MYSQL 8.0(with paths: C:\Program Files\MySQL\MySQL Server 8.0\include & C:\Program Files\MySQL\MySQL Server 8.0\lib) and OpenCV 3.x (with paths: C:\opencv\build\include & C:\opencv\build\x64\vc15\lib), then open darknet\src\test.c, set MYSQLUSER , MYSQLPW and MYSQLIP as user, pw, ip.
+1. If you have CUDA 10.0, cuDNN 7.4, MYSQL 8.0(with paths: C:\Program Files\MySQL\MySQL Server 8.0\include & C:\Program Files\MySQL\MySQL Server 8.0\lib) and OpenCV 3.x (with paths: C:\opencv\build\include & C:\opencv\build\x64\vc15\lib), then open darknet\src\test.c, set MYSQLUSER , MYSQLPW and MYSQLIP as user, pw, ip (MYSQLPW is read from the DB_PASSWORD environment variable).
  1.1 Open build\darknet\darknet.sln, set x64 and Release https://hsto.org/webt/uh/fk/-e/uhfk-eb0q-hwd9hsxhrikbokd6u.jpeg and do the: Build -> Build darknet. Also add Windows system variable CUDNN with path to CUDNN: https://user-images.githubusercontent.com/4096485/53249764-019ef880-36ca-11e9-8ffe-d9cf47e7e462.jpg
  1.2 If you have other version of MYSQL (not 8.0) then open darknet\build\darknet.sln 
   1.2.1 (right click on project) -> properties -> VC+ Directories-> Include Directories : C:\Program Files\MySQL\MySQL Server Version\include
@@ -72,14 +72,14 @@ Source code
 	1. Darknet builld (Open CV 경로 설정)
 	2. Python을 통한 웹 서비스 실행
 	3. ngrok 실행 (ngrok http 5000)
-	3. YOLO V3 데모 실행(darknet.exe detector mld_last data/carnumber2/obj_totalnumber.data data/carnumber2/yolo-obj_totalnumber.cfg data/carnumber2/yolo-obj_totalnumber_last.weights -c 0 "http://192.168.0.46:39895/videostream.cgi?user=admin&pwd=12345678" data/carnumber2/obj-new16.data data/carnumber2/yolo-obj.cfg data/carnumber2/yolo-obj_91000.weights)
+	3. YOLO V3 데모 실행(darknet.exe detector mld_last data/carnumber2/obj_totalnumber.data data/carnumber2/yolo-obj_totalnumber.cfg data/carnumber2/yolo-obj_totalnumber_last.weights -c 0 "http://192.168.0.46:39895/videostream.cgi?user=admin&pwd=<PASSWORD>" data/carnumber2/obj-new16.data data/carnumber2/yolo-obj.cfg data/carnumber2/yolo-obj_91000.weights)
 	4. 카메라 차량 진입
 	
 3.사용법 (Getting Started)
 	1. Darknet builld (Open CV 경로 설정)
 	2. Python을 통한 웹 서비스 실행
 	3. ngrok 실행 (ngrok http 5000)
-	3. YOLO V3 데모 실행(darknet.exe detector mld_last data/carnumber2/obj_totalnumber.data data/carnumber2/yolo-obj_totalnumber.cfg data/carnumber2/yolo-obj_totalnumber_last.weights -c 0 "http://192.168.0.46:39895/videostream.cgi?user=admin&pwd=12345678" data/carnumber2/obj-new16.data data/carnumber2/yolo-obj.cfg data/carnumber2/yolo-obj_91000.weights)
+	3. YOLO V3 데모 실행(darknet.exe detector mld_last data/carnumber2/obj_totalnumber.data data/carnumber2/yolo-obj_totalnumber.cfg data/carnumber2/yolo-obj_totalnumber_last.weights -c 0 "http://192.168.0.46:39895/videostream.cgi?user=admin&pwd=<PASSWORD>" data/carnumber2/obj-new16.data data/carnumber2/yolo-obj.cfg data/carnumber2/yolo-obj_91000.weights)
 	4. 카메라 차량 진입
 
 	1. 차량 카메라를 향해 접근
@@ -92,7 +92,7 @@ Source code
 4.파일 정보 및 목록 (File Manifest)
 	1. carnumberDataset - 차량, 차종, 차번호, 한글 데이터 셋 모음
 	2. darknet - yolo를 동작시키기 위한 darknet framework (카메라 모듈1, 2 수정 demo.c 안에 있음)
-	3. DB 샘플 (테스팅 샘플 DB)
+	3. DB 샘플 (개인정보가 있을 수 있어 저장소에서 뺐음)
 	4. filesearch&Change&inChange(웹 크롤링을 위한 탐색 파일과, 라벨링한 데이터에 대한 설정 파일 내용 변경을 위한 파이썬 코드)
 	5. openc_Tesseract (한글 인식과 LP를 인식하기 위해 테스트로 사용되었던 OPENCV만을 이용한 차량 번호 인식 방식)
 	6. Web Server (Flask웹 서버)
@@ -103,7 +103,7 @@ GPL LICENSE
 
 6.배포자 및 개발자의 연락처 정보 (Contact Information)
 배포자: 전현무 
-개발자: 전현무(server5619@gmail.com), 이길우(dlrlfdn@gmail.com), 정병철(billy8309@gmail.com)
+개발자: 전현무, 이길우, 정병철
 
 7.알려진 버그 (Known Issues)
  - 

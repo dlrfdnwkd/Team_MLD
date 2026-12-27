@@ -6,7 +6,7 @@
 #pragma comment(lib,"libmysql.lib")
 
 #define MYSQLUSER "root"
-#define MYSQLPW "sunmoon435"
+#define MYSQLPW getenv("DB_PASSWORD")
 #define MYSQLIP "localhost"
 
 static MYSQL *conn;

@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from flask import Flask, render_template, request, Response, session, redirect, url_for
 import MySQLdb
@@ -9,12 +10,12 @@ from io import StringIO
 
 User_Name=""
 app = Flask(__name__)
-app.secret_key = "super secret key"
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 vc = cv2.VideoCapture(0)
 #DB로부터 데이터를 받을때 ASCII코드로 바뀌는걸 방지.
 app.config['JSON_AS_ASCII'] = False
 #MySQL root비밀번호와 사용자 그리고 DB 이름까지 맞춘다음 실행해주셔야 합니다!!
-conn = MySQLdb.connect(host="localhost", user="root", password="root", db="team_mld", charset='utf8')
+conn = MySQLdb.connect(host="localhost", user="root", password=os.environ["DB_PASSWORD"], db="team_mld", charset='utf8')
 cursor = conn.cursor()
 newRecog=""
 myThread = threading.Thread()
